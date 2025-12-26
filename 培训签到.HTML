@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="icon" type="image/png"
+        href="https://prod-21.westus.logic.azure.com:443/workflows/30e78b7adb8941ea8a9ae2a1f94c0be7/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=dv60GXpbbErNMF7Yd6Rw4qK8I6gqpuvTFD3EQMqXEZ4&URL=/App/HTML%20Source/建议.png">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" />  锁定手指缩放-->
+    <meta http-equiv="nocache" content="no-cache">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Cache-Control" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>RMDx Hangzhou 杭州工厂培训签到系统</title>
+    <style>
+        body {
+            height: 100%;
+            width: 100%;
+            /* 确保父容器高度占满视口 */
+            margin: 0px;
+            /* 清除默认边距 */
+            display: flex;
+            /* 启用 Flex 布局 */
+            justify-content: center;
+            /* 水平居中 */
+            align-items: center;
+            /* 垂直居中 */
+            padding-top: 0px;
+            display: flex;
+            background-image: url('https://prod-21.westus.logic.azure.com:443/workflows/30e78b7adb8941ea8a9ae2a1f94c0be7/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=dv60GXpbbErNMF7Yd6Rw4qK8I6gqpuvTFD3EQMqXEZ4&URL=/App/HTML%20Source/Background.jpg');
+            /* https://prod-21.westus.logic.azure.com:443/workflows/30e78b7adb8941ea8a9ae2a1f94c0be7/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=dv60GXpbbErNMF7Yd6Rw4qK8I6gqpuvTFD3EQMqXEZ4&URL=/Idea System/HTML Source/Background.jpg */
+            background-size: cover;
+            /* 覆盖整个页面 */
+            background-repeat: no-repeat;
+            /* 禁止重复 */
+            background-position: center;
+            /* 居中显示 */
+            background-attachment: fixed;
+            /* 固定背景不滚动 (可选) */
+        }
+
+        /*   等待动画样式 */
+        .waitting {
+            position: fixed;
+            top: 0px;
+            left: 0px;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            align-content: center;
+            z-index: 887;
+            display: none;
+            /* 默认隐藏 */
+        }
+
+        /* 转圈动画样式 */
+        .spinner-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #3498db;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: auto;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+
+        /*    登入器样式 */
+        .Login_Div {
+            background-color: rgba(0, 0, 0, 0.0);
+            align-content: center;
+            z-index: 886;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -52%);
+            /* 偏移自身宽高的50% */
+            width: 90%;
+
+
+        }
+
+        .Login-Form {
+            margin: auto;
+            width: 30%;
+            min-width: 360px;
+            height: auto;
+            padding-top: 30px;
+            padding-bottom: 40px;
+            background: rgba(255, 255, 255, 1);
+            /* 背景颜色 */
+            border-radius: 8px;
+            /* 圆角半径 */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+            /* 阴影效果 */
+            overflow: hidden;
+            /* 确保内容不会超出圆角 */
+        }
+
+        .Login-Form input[type="text"],
+        .Login-Form input[type="number"],
+        .Login-Form select {
+            width: 65%;
+            height: 30px;
+            padding-left: 10px;
+            padding-right: 10px;
+            padding-bottom: 0px;
+            padding-top: 0px;
+            margin-bottom: 36px;
+            border-radius: 5px;
+            border: 1px solid black;
+        }
+
+        /* .Login-Form input[type="number"] {
+            width: 75%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        } */
+
+        .submit,
+        .login,
+        .msg,
+        .next,
+        .BacktoLogin {
+
+            width: 60px;
+            height: 40px;
+            background-color: rgb(35, 56, 76);
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            transition: background-color 0.3s, transform 0.3s;
+            display: none;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* 正文布局风格 */
+        .custom-div {
+            width: 50%;
+            min-width: 330px;
+            /* 根据需要调整宽度 */
+            background-color:
+                rgba(243, 243, 243, 0.95);
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            margin-left: auto;
+            margin-right: auto;
+            padding-bottom: 20px;
+            padding-left: 20px;
+            padding-right: 20px;
+            padding-top: 20px;
+            margin-top: 60px;
+            margin-bottom: 10px;
+            display: none;
+            /* none; */
+        }
+
+        Question {
+            font-weight: bold;
+
+        }
+
+        .Submit-Form input[type="text"] {
+            width: 90%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: solid 1px;
+            border-radius: 5px;
+        }
+
+        .big-radio {
+            transform: scale(1.2);
+            margin-right: 2px;
+        }
+
+        .Submit-Form select {
+            width: 90%;
+            padding: 0px;
+            margin-bottom: 20px;
+            border: solid 1px;
+            border-radius: 5px;
+        }
+
+        .Submit-Form input[type="number"] {
+            width: 90%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            border: solid 1px;
+        }
+
+        .Submit-Form textarea {
+            width: 90%;
+            padding: 10px;
+            margin-bottom: 0px;
+            border-radius: 5px;
+            border-color: black;
+        }
+
+        /* 图片上传效果 */
+        #image-before-Box {
+            text-align: center;
+        }
+
+        #image-before {
+            background: #64a1db;
+            color: white;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        /* //搜索框格式 */
+    </style>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- 获取网址中的参数模块 -->
+    <script>
+        function GetQueryString(name) {
+            var reg = new RegExp("(^|&)" + name + "=([^&]*)(&|$)");
+            var r = window.location.search.substr(1).match(reg);
+            if (r != null) return unescape(r[2]); return null;
+        }
+    </script>
+</head>
+
+<body>
+    <!--   //空白图片 -->
+    <img ID="NoIMG" style='display: none;' alt="空白图片"
+        src="https://prod-21.westus.logic.azure.com:443/workflows/30e78b7adb8941ea8a9ae2a1f94c0be7/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=dv60GXpbbErNMF7Yd6Rw4qK8I6gqpuvTFD3EQMqXEZ4&URL=/Idea System/HTML Source/无图.png" />
+
+    <!-- //页眉内容 -->
+    <table style='width:100%;margin:0;padding:0;position:fixed;left:0;top:0;z-index:888;border:0' cellpadding="0"
+        cellspacing="0">
+        <tr>
+            <td style='background:#000075;height:48px;color:white;vertical-align:middle;width:100px' cellspacing="0"
+                cellpadding="0">
+                <!--   雅培Logo -->
+                <img style='margin-left:10px;vertical-align:middle;width: 120px; ' alt="组织徽标"
+                    src="https://prod-21.westus.logic.azure.com/workflows/30e78b7adb8941ea8a9ae2a1f94c0be7/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=dv60GXpbbErNMF7Yd6Rw4qK8I6gqpuvTFD3EQMqXEZ4&URL=/Power%20Platform%20Photo%20Library/%E6%96%87%E4%BB%B6%E8%BD%AC%E5%85%AC%E7%BD%91%E5%AD%98%E6%94%BE%E7%A9%BA%E9%97%B4/Abbott_Logo.png" />
+            </td>
+            <td
+                style='background:#000075;height:48px;color:white;vertical-align:middle;font-size:15px;;padding-left:20px;font-weight:bold'>
+                <Span style="font-size: 16px;">杭州工厂培训签到系统</Span>
+            </td>
+        </tr>
+        <!--        <tr>
+            <td colspan="2" style="background: #eee;padding:0px;">
+                <div style="border:0px solid;width:70px;margin:0;float:right;padding:2px 10px 5px 10px"
+                    class="hover-color" title="提交数据">
+                    <a onclick="SubmitDeliveryDates()"
+                        style="color: #555; font-size: initial; cursor: pointer; height: 25px; ">📤 提交</a>
+                </div>
+
+            </td>
+        </tr> -->
+    </table>
+    <!-- waiting模块 -->
+    <div class="waitting" id="waitting">
+        <div class="spinner-container">
+            <div class="spinner"></div>
+            <p class="loading-text;" style="color: white;margin-top: 20px;text-align: center;">
+                数据提交中，请稍候...</p>
+        </div>
+    </div>
+    <!-- login模块登入UPI跟姓名 -->
+    <div class="Login_Div" style="display: block">
+        <div class="input_div" style="margin-top: 0px;margin-bottom: 30px; text-align: center;">
+            <label style="font-weight: bold;font-size: 25px;">主题：</label><label ID="Class_Name"
+                style="font-weight: bold;font-size: 20px;"></label>
+        </div>
+
+        <form class="Login-Form" id="Login-Form">
+
+            <div class="input_div" style="margin-top: 20px;margin-bottom: 0px; text-align: center;">
+                <input type="text" ID="UPI" placeholder="请输入您的UPI或工号" required>
+                <input type="text" ID="name" placeholder="请输入您的中文姓名" required>
+            </div>
+            <div class="input_div" style="margin: auto;text-align: center;"><input type="text" ID="email"
+                    placeholder="请输入您的邮箱，如无则填“N/A”"></div>
+            <button class="login" style="display: block;margin: auto;margin-top: 10px;width:200px;"
+                type="login">点击签到</button>
+            <button class="msg" style="display: block;margin: auto;margin-top: 10px;width:200px;display: none;"
+                type="login" disabled>提交成功</button>
+            <div class="input_div" style="margin-left: 15%; margin-top: 20px;margin-bottom: 0px; text-align: start;">
+                <label ID="签到时间"></label>
+            </div>
+
+        </form>
+
+    </div>
+
+
+
+    <!-- UPI与姓名验证 -->
+
+    <script>
+        $(document).ready(function () {
+            /* 设置默认UPI与姓名 */
+            $('#UPI').val(localStorage.getItem("MyUPI"));
+            $('#name').val(localStorage.getItem("MyName"));
+            $('#email').val(localStorage.getItem("MyEmail"));
+            $('#Class_Name').html(Class_Name);
+        })
+    </script>
+
+    <script>
+        /* 监听登入界面按钮，验证UPI跟姓名 */
+        document.getElementById('Login-Form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            $('.waitting').css('display', 'block');
+            inputinfo =
+            {
+                name: $('#name').val(),
+                UPI: $('#UPI').val(),
+                email: $('#email').val(),
+            };
+
+            $.ajax({
+                url: 'https://prod-60.westus.logic.azure.com:443/workflows/36d98375033345c296f46667e165502c/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=lORbd6imDofut_YNiUwoQ5tA5FJf1Y0mtKwVRPV7_Z4&Function=Login&Employee_No=' + inputinfo.UPI + '&Employee_Name=' + inputinfo.name,
+                method: 'GET',
+                success(response) {
+                    myinfo = response; //自动解析JSON为对象 
+                    if (myinfo.length !== 0) {
+                        //alert('欢迎您!  ' + inputinfo.name);
+                        /*                         $('.Login_Div').css('display', 'none');
+                                                $('#custom-div').css('display', 'block'); */
+                        localStorage.setItem("MyUPI", inputinfo.UPI);
+                        localStorage.setItem("MyName", inputinfo.name);
+                        localStorage.setItem("MyEmail", inputinfo.email);
+
+                        $.ajax({
+                            url: 'https://prod-135.westus.logic.azure.com:443/workflows/ffb1897dfc434d08ab69ba82bd33a3df/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=Qb12y2e7jag-86Dpff7n8h7nlZV-a47h8qoDwz6uUSE&Function=2&Employee_No=' + inputinfo.UPI + '&Employee_Name=' + inputinfo.name + '&Employee_Email=' + inputinfo.email + '&Class_UID=' + Class_UID,
+                            method: 'GET',
+                            success(response) {
+                                var submitinfo = response; //自动解析JSON为对象 
+                                if (submitinfo.length !== 0) {
+                                    $('.login').css('display', 'none');
+                                    /* $('.msg').css('display', 'block'); */
+
+                                    $('#email').prop('disabled', true);;
+                                    $('#name').prop('disabled', true);
+                                    $('#UPI').prop('disabled', true);
+                                    if (submitinfo.签到情况 == "重复提交") {
+                                        alert('您已签到，请勿重复提交，谢谢！');
+
+                                    } else {
+                                        $('#签到时间').html('签到时间：' + datenow())
+                                        alert('课程签到成功！');
+
+                                    };
+                                    $('.waitting').css('display', 'none');
+
+
+                                }
+                                else {
+                                    alert('网络请求异常，请稍后重试');
+                                    $('.waitting').css('display', 'none');
+                                }
+
+                            },
+
+                            error(xhr) {
+                                console.error(xhr.status);
+                                alert('网络请求异常，请稍后重试');
+                                $('waitting').css('display', 'none');
+                            }
+                        });
+
+
+
+                    }
+                    else {
+                        alert('您输入的UPI或姓名不存在，请确认后重新输入，谢谢！');
+                        $('.waitting').css('display', 'none');
+                    }
+
+                },
+
+                error(xhr) {
+                    console.error(xhr.status);
+                    alert('网络请求异常，请稍后重试');
+                    $('waitting').css('display', 'none');
+                }
+            });
+        })
+    </script>
+    <script>
+        function datenow() {
+            const now = new Date();
+
+            const year = now.getFullYear();
+            const month = now.getMonth() + 1; // 注意：月份从 0 开始
+            const day = now.getDate();
+            const hour = now.getHours();
+            const minute = now.getMinutes();
+            const second = now.getSeconds();
+
+            return (`${year}-${month}-${day} ${hour}:${minute}:${second}`);
+        }
+    </script>
+</body>
+
+</html>
